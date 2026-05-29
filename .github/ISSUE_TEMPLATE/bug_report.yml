@@ -1,0 +1,50 @@
+name: Bug report
+description: Report something that is broken or misleading.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: List exact steps. Include the target app/site when relevant.
+      placeholder: |
+        1. Enable quiet hours
+        2. Open ...
+        3. Expected ...
+        4. Actual ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Human Mode version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Relevant permissions
+      description: Notification, Automation, Accessibility, or other OS permission states.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove private data before attaching logs or screenshots.

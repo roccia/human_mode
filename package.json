@@ -1,0 +1,50 @@
+{
+  "name": "human-mode",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A lightweight desktop guardrail for scheduled no-AI time.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/roccia/human_mode.git"
+  },
+  "keywords": [
+    "tauri",
+    "react",
+    "desktop",
+    "focus",
+    "ai",
+    "privacy"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:local-only && npm run test:catalog-links",
+    "test:local-only": "node scripts/check-local-only.mjs",
+    "test:catalog-links": "node scripts/check-catalog-links.mjs",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:build": "tauri build"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.2.8",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/vite": "^4.3.0",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-notification": "^2.3.3",
+    "@tauri-apps/plugin-opener": "^2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.0.4"
+  }
+}
