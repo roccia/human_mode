@@ -122,6 +122,8 @@ fn command_basename(value: &str) -> String {
 }
 
 fn is_known_app_helper(executable_lower: &str) -> bool {
+    // Desktop AI apps often spawn helpers with CLI-like names. Keep those out of
+    // CLI matches so "Codex.app" does not show up as "Codex CLI" in the UI.
     executable_lower.contains("/applications/codex.app/")
         || executable_lower.contains("/applications/claude.app/")
         || executable_lower.contains("/applications/cursor.app/")

@@ -375,6 +375,8 @@ export default function HumanModeApp() {
 
     if (!hasDetected && !hasActiveUse) return;
 
+    // Count active use separately from "just left open" time so stats do not
+    // punish idle Codex/Claude windows that are not frontmost.
     const tickSeconds = 5;
     const timer = window.setInterval(() => {
       setStats((current) => {
@@ -451,6 +453,8 @@ export default function HumanModeApp() {
     const targetKey = detectedTools.map((tool) => tool.id).sort().join("|");
     const attemptKey = `${todayKey()}-${action}-${targetKey}`;
     const repeatMs = action === "notice" ? NOTICE_REPEAT_MS : WARNING_STEP_MS;
+    // Bucket notifications by target set and response level to avoid a new
+    // modal every monitor tick while the same AI tools remain open.
     const bucket = `${todayKey()}-${action}-${targetKey}-${Math.floor(Date.now() / repeatMs)}`;
     if (noticeKey === bucket) return;
 

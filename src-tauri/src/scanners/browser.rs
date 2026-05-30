@@ -147,6 +147,8 @@ pub(crate) fn close_browser_tabs_for_web_ids(web_ids: Vec<String>) -> BrowserTab
         urls.sort();
         urls.dedup();
 
+        // Close only exact URLs observed in the scan. A domain-wide close would be
+        // easier, but it risks shutting unrelated tabs that merely share a host.
         match run_osascript(&build_close_tabs_script(&browser, &urls)) {
             Ok(output) => {
                 result.closed_tabs += output.trim().parse::<usize>().unwrap_or(urls.len());
