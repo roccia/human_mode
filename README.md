@@ -9,8 +9,19 @@
 </p>
 
 <p align="center">
-  Human Mode is a small desktop app for anyone who has caught themselves asking
-  AI before even trying to think.
+  A local-first macOS app that adds a speed bump before you open ChatGPT,
+  Claude, Cursor, Copilot, Ollama, LM Studio, and other AI tools during focus
+  hours.
+</p>
+
+<p align="center">
+  <a href="https://github.com/roccia/human_mode/releases/latest"><strong>Download latest macOS build</strong></a>
+  ·
+  <a href="#development">Build from source</a>
+  ·
+  <a href="#built-in-watchlist">Watchlist</a>
+  ·
+  <a href="PRIVACY.md">Privacy</a>
 </p>
 
 <p align="center">
@@ -18,17 +29,14 @@
     <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/roccia/human_mode/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=171717">
   </a>
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-9ccc2e?style=for-the-badge&labelColor=171717">
+  <img alt="macOS" src="https://img.shields.io/badge/platform-macOS-9ccc2e?style=for-the-badge&labelColor=171717">
   <img alt="Tauri v2" src="https://img.shields.io/badge/Tauri-v2-9ccc2e?style=for-the-badge&labelColor=171717">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-9ccc2e?style=for-the-badge&labelColor=171717">
   <img alt="Rust stable" src="https://img.shields.io/badge/Rust-stable-9ccc2e?style=for-the-badge&labelColor=171717">
 </p>
 
 <p align="center">
-  <img alt="TypeScript typecheck passing" src="https://img.shields.io/badge/typecheck-passing-9ccc2e?style=for-the-badge&labelColor=3c3c3c">
-  <img alt="Frontend build passing" src="https://img.shields.io/badge/frontend_build-passing-9ccc2e?style=for-the-badge&labelColor=3c3c3c">
-  <img alt="Rust tests passing" src="https://img.shields.io/badge/rust_tests-9_passing-9ccc2e?style=for-the-badge&labelColor=3c3c3c">
-  <img alt="Clippy passing" src="https://img.shields.io/badge/clippy-clean-9ccc2e?style=for-the-badge&labelColor=3c3c3c">
-  <img alt="DMG bundle passing" src="https://img.shields.io/badge/dmg_bundle-passing-9ccc2e?style=for-the-badge&labelColor=3c3c3c">
+  <img alt="Human Mode main screen" src="./assets/screenshot-main.png">
 </p>
 
 <p align="center">
@@ -38,69 +46,68 @@
 
 <p align="center">
   <strong>No account. No backend. No telemetry. No uploads.</strong><br>
-  Detection, schedules, usage stats, and enforcement run on your machine.
+  Detection, schedules, usage stats, and enforcement run on your Mac.
 </p>
 
 ---
 
-## Why This Exists
+## Install
 
-Every week, something new shows up promising to do more of the thinking for us.
+Download the latest macOS build from GitHub Releases:
 
-Prompts got better. Agents got louder. MCP arrived. Skills arrived. Local models
-got easier. Coding assistants got more confident. Tools like OpenClaw keep
-pushing the same idea forward: let software handle more of the problem.
+[Download Human Mode](https://github.com/roccia/human_mode/releases/latest)
 
-A lot of that is genuinely useful.
+Human Mode is macOS-only for now. Browser tab detection requires macOS
+Automation permission for supported browsers. Notifications require notification
+permission.
 
-But the habit is getting strange.
+If a release is not available yet, build from source:
 
-What should I eat? Ask AI.
+```sh
+npm ci
+npm run tauri:build
+```
 
-How should I reply? Ask AI.
+The local DMG build is written under:
 
-Can you explain this homework? Ask AI.
+```text
+src-tauri/target/release/bundle/dmg/
+```
 
-Can you debug this project? Ask AI.
+## Why
 
-Can you plan the feature, name the product, write the pitch, review the code,
-make the decision?
+I built Human Mode because I kept opening AI tools before giving my own brain
+30 seconds to try.
 
-Ask AI first. Think later. Maybe.
+AI is useful. The reflex is the problem.
 
-Human Mode is a small attempt to reverse that order.
+Human Mode is not an anti-AI manifesto, a security product, or a productivity
+religion. It is a small, slightly annoying pause before the prompt box opens.
 
-It does not try to ban AI. It does not pretend to be a serious security product.
-It is not here to shame anyone for using good tools.
+Set a no-AI window. Pick the tools you want watched. Choose how strict the app
+should be. When you reach for AI during quiet hours, Human Mode notices.
 
-It just creates a little resistance at the exact moment when your brain is about
-to outsource the first draft of thought.
+Sometimes it reminds you. Sometimes it warns you. Sometimes it closes the thing.
 
-Set a no-AI window. Pick the apps, CLI tools, editor assistants, local models,
-and websites you want watched. When you reach for them during quiet hours,
-Human Mode notices.
-
-Sometimes it reminds you.
-
-Sometimes it warns you.
-
-Sometimes it closes the thing.
-
-That is the whole product: a small, slightly annoying pause before the prompt
-box opens.
-
-Enough time to ask:
-
-Can I try first?
+That is the product: a little friction before outsourcing the first draft of
+thought.
 
 ## What It Does
 
 Human Mode keeps the mechanism simple.
 
-Choose a schedule. Choose what to watch. Choose how strict it should be.
+- Set no-AI quiet hours for the parts of the day when you want to think first.
+- Watch AI apps, browser tabs, CLI tools, editor extensions, and local model
+  tools.
+- Choose the response level: notify, warn, close after warnings, or strict close.
+- Track active AI usage separately from tools that were merely left open.
+- Run locally without accounts, backends, telemetry, uploads, or prompt logging.
 
-During quiet hours, it can notify you, warn you, pause itself when you mean to
-use AI, or close selected targets after repeated attempts.
+## Screenshots
+
+<p align="center">
+  <img alt="Human Mode watchlist" src="./assets/screenshot-watchlist.png">
+</p>
 
 ## The Control Surface
 
@@ -109,7 +116,28 @@ use AI, or close selected targets after repeated attempts.
 | Notify | Human Mode tells you when a watched AI tool is open. Nothing gets closed. |
 | Warn first | You get a few chances to back out before Human Mode steps in. |
 | Close after warnings | Selected apps or tabs get closed after repeated quiet-hour attempts. |
+| Strict close | Matching targets are closed as soon as they are detected during quiet hours. |
 | Pause | Temporarily allow AI when you actually mean to use it. |
+
+## Privacy Boundary
+
+Human Mode is local-first.
+
+- No account.
+- No backend.
+- No telemetry.
+- No analytics pipeline.
+- No prompt logging.
+- No chat collection.
+- No file scanning.
+- No cookie, credential, or token collection.
+- No upload of browser tabs, process lists, schedules, settings, or usage stats.
+
+Detection and enforcement run in your local OS session. Browser detection reads
+tab URLs and titles only where the operating system and browser allow it, and it
+does not send that data anywhere.
+
+See [PRIVACY.md](PRIVACY.md) and [docs/PERMISSIONS.md](docs/PERMISSIONS.md).
 
 ## Signals Human Mode Watches
 
@@ -204,6 +232,16 @@ are separate because they are detected through different OS signals.
 | <img src="https://www.google.com/s2/favicons?domain=localai.io&sz=64" width="18" alt=""> LocalAI | `local-ai`, `localai` |
 | <img src="https://www.google.com/s2/favicons?domain=vllm.ai&sz=64" width="18" alt=""> vLLM | `vllm` |
 
+## Limits
+
+Human Mode is a self-control tool, not security software.
+
+- A determined user can bypass it.
+- Browser detection depends on macOS Automation and browser support.
+- Closing tabs or apps only works where the operating system and app allow it.
+- The built-in catalog is a starter list, not a claim that every AI tool is
+  covered.
+
 ## Verification Snapshot
 
 The current open-source prep was checked locally with TypeScript, Vite, Rust
@@ -224,27 +262,6 @@ Current DMG output path after a local build:
 src-tauri/target/release/bundle/dmg/Human Mode_0.1.0_aarch64.dmg
 ```
 
-## Privacy Boundary
-
-Human Mode is local-first.
-
-- No account.
-- No backend.
-- No telemetry.
-- No analytics pipeline.
-- No prompt logging.
-- No chat collection.
-- No file scanning.
-- No cookie, credential, or token collection.
-- No upload of browser tabs, process lists, schedules, settings, or usage stats.
-
-The point is to reclaim thought, not build another creepy watcher.
-
-Detection and enforcement run in your local OS session. Browser detection reads
-tab URLs and titles only where the operating system and browser allow it, and it
-does not send that data anywhere. See [PRIVACY.md](PRIVACY.md) and
-[docs/PERMISSIONS.md](docs/PERMISSIONS.md).
-
 ## Platform Status
 
 | Platform | Status |
@@ -252,6 +269,15 @@ does not send that data anywhere. See [PRIVACY.md](PRIVACY.md) and
 | macOS | Primary development target. App, tray, process scan, AppleScript browser scan, notifications, and DMG build are active. |
 
 Human Mode is pre-release software. The current release is macOS-only.
+
+## Tech Stack
+
+- Tauri v2
+- React
+- TypeScript
+- Rust
+- macOS process scanning
+- AppleScript / macOS Automation for browser tab detection
 
 ## Development
 
@@ -290,8 +316,8 @@ npm run tauri:build
 
 ```text
 src/
-  domain/       app rules, target mapping, schedules, preferences
-  features/     dashboard, guard notice, schedule, watchlist UI
+  components/   shared React view components
+  domain/       target mapping, schedules, preferences, stats, tray state
   tauri/        typed Tauri command wrappers
 
 src-tauri/src/
@@ -307,6 +333,7 @@ src-tauri/src/
 - [Detection model](docs/DETECTION.md)
 - [Permissions](docs/PERMISSIONS.md)
 - [Release process](docs/RELEASE.md)
+- [Launch checklist](docs/LAUNCH.md)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 

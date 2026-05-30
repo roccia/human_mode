@@ -2,7 +2,7 @@
   "name": "human-mode",
   "private": true,
   "version": "0.1.0",
-  "description": "A lightweight desktop guardrail for scheduled no-AI time.",
+  "description": "A local-first macOS app that adds a speed bump before reflexive AI use.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -12,7 +12,11 @@
     "tauri",
     "react",
     "desktop",
+    "macos",
     "focus",
+    "productivity",
+    "local-first",
+    "ai-blocker",
     "ai",
     "privacy"
   ],

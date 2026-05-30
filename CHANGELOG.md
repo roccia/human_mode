@@ -13,6 +13,7 @@ once public releases begin.
 - Open-source project documentation.
 - Privacy, security, contribution, roadmap, and release notes.
 - GitHub issue templates and CI workflow.
+- README screenshots and launch checklist.
 
 ## [0.1.0] - 2026-05-29
 
